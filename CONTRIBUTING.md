@@ -48,7 +48,7 @@ We use [Conventional Commits](https://www.conventionalcommits.org):
 - At most 100 characters in the first line
 - Mark a breaking change of the public API with `!` before the colon: `feat(api)!: rename amount field`. A `BREAKING CHANGE:` footer alone is not enough, because the squash merge keeps only the title. Breaking changes require a major version bump of the API and a note in the changelog.
 
-The title of your pull request is what ends up on `main`, so CI checks it. To have your local commits checked as well, enable the hook once per clone:
+The title of your pull request is what ends up on `main`, so CI checks it. To have your local commits checked as well, enable the hooks once per clone. They check the commit message and, with [Vale](docs/how-to/write-documentation.md#3-check-it-with-vale), the Markdown files you commit:
 
 ```bash
 git config core.hooksPath .githooks

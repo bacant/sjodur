@@ -28,7 +28,7 @@ sjodur/
 ├── deploy/compose/          reference installation for one host
 ├── docs/                    this documentation
 ├── .github/                 CI, image release, issue and PR templates
-├── .githooks/               commit message check, for CI and as a local hook
+├── .githooks/               local checks of commit messages and documentation
 ├── .vale/                   house rules for the documentation
 └── build.gradle             root build that drives both halves
 ```

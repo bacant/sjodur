@@ -42,6 +42,12 @@ vale .
 
 Errors fail the build, warnings do not. [Documentation rules](../reference/documentation-rules.md) explains each rule.
 
+To have every commit checked before it is made, enable the repository's hooks once:
+
+```bash
+git config core.hooksPath .githooks
+```
+
 ## Make an exception
 
 If a rule is wrong for one passage, switch it off there and only there:

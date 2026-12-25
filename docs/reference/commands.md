@@ -9,7 +9,7 @@
 | `./gradlew build` | production build of both halves |
 | `./gradlew clean` | deletes `backend/build` and `frontend/dist` |
 | `vale .` | checks the documentation |
-| `git config core.hooksPath .githooks` | checks the message of every local commit from now on |
+| `git config core.hooksPath .githooks` | enables the hooks: they check the message and the Markdown files of every local commit |
 | `.githooks/check-message.sh --title "…"` | checks a pull request title |
 
 The build looks for `pnpm` on the `PATH` and in the usual install locations. `-Ppnpm.path=…` overrides the result.

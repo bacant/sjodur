@@ -1,6 +1,6 @@
 # Documentation rules
 
-[Vale](https://vale.sh) checks the rules below in CI and with `vale .` in the repository root. Errors fail the build, warnings do not. For the workflow, see [Write documentation](../how-to/write-documentation.md).
+[Vale](https://vale.sh) checks the rules below in CI, in the `pre-commit` hook and with `vale .` in the repository root. Errors fail the build, warnings do not. For the workflow, see [Write documentation](../how-to/write-documentation.md).
 
 ## Scope
 

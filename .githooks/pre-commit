@@ -1,0 +1,20 @@
+#!/bin/sh
+# Checks the Markdown files of this commit with Vale, as CI does for the whole documentation.
+# Enable once per clone: git config core.hooksPath .githooks
+set -eu
+
+if git diff --cached --quiet --diff-filter=ACMR -- '*.md'; then exit 0; fi
+
+if ! command -v vale >/dev/null 2>&1; then
+  echo 'This commit changes documentation, but Vale is not installed.' >&2
+  echo 'See docs/how-to/write-documentation.md, section "Check it with Vale".' >&2
+  exit 1
+fi
+
+# Check what is staged, not what is in the working directory: they differ after `git add -p`.
+staged=$(mktemp -d)
+trap 'rm -rf "$staged"' EXIT
+git diff --cached --name-only -z --diff-filter=ACMR -- '*.md' |
+  git checkout-index -z --stdin --prefix="$staged/"
+git ls-files -z -- .vale.ini .vale | git checkout-index -z --stdin --prefix="$staged/"
+(cd "$staged" && vale .)
