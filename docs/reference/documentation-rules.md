@@ -6,7 +6,7 @@
 
 | Files | Rules |
 |---|---|
-| `README.md`, `CONTRIBUTING.md`, `SECURITY.md`, `backend/README.md`, `frontend/README.md`, `docs/**` | general rules |
+| `README.md`, `CONTRIBUTING.md`, `SECURITY.md`, `backend/README.md`, `frontend/README.md`, `.github/PULL_REQUEST_TEMPLATE.md`, `docs/**` | general rules |
 | `docs/tutorials/`, `docs/how-to/`, `docs/reference/`, `docs/explanation/` | general rules and those of the page kind |
 | `docs/adr/0000` to `0002` | none: accepted decisions are not edited, and the template consists of placeholders |
 
