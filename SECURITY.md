@@ -1,4 +1,4 @@
-# Security Policy
+# Security policy
 
 Sjodur handles people's financial data. We take reports about vulnerabilities seriously and appreciate the time researchers invest in finding them.
 
@@ -15,10 +15,7 @@ Sjodur is in pre-alpha. Security fixes land on `main` only. Once tagged releases
 
 Please **do not** open public issues, discussions or pull requests for security problems.
 
-Report privately through one of these channels:
-
-1. **GitHub private vulnerability reporting** (preferred): use *Report a vulnerability* under the *Security* tab of this repository, or open <https://github.com/<owner>/sjodur/security/advisories/new>.
-2. **E-mail**: security@<your-domain>
+Report privately through GitHub: use *Report a vulnerability* under the *Security* tab of this repository, or open <https://github.com/bacant/sjodur/security/advisories/new>.
 
 Include as much of the following as you can:
 

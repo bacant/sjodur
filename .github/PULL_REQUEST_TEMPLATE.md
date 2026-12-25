@@ -24,10 +24,10 @@ Closes #
 - [ ] The change is scoped to one concern
 - [ ] Tests added or updated; `./gradlew check` and `pnpm test` pass locally
 - [ ] Formatting and lint pass (`./gradlew spotlessApply`, `pnpm lint`)
-- [ ] OpenAPI spec regenerated if an endpoint changed
+- [ ] `docs/reference/http-endpoints.md` updated if an endpoint changed
 - [ ] New or changed UI text goes through i18n (English at minimum)
 - [ ] Database changes are a new, backwards-compatible Flyway migration
-- [ ] Docs updated where behaviour or setup changed (README, ADR, inline)
+- [ ] Docs updated where behaviour or setup changed; `vale .` reports no errors
 - [ ] Commits are signed off (`git commit -s`)
 
 ## Screenshots or recordings

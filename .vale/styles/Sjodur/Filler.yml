@@ -1,0 +1,12 @@
+extends: existence
+message: "Remove '%s': if a step were that easy, the reader would not be looking it up."
+level: error
+ignorecase: true
+tokens:
+  - basically
+  - easily
+  - obviously
+  - of course
+  - simply
+  - trivially
+  - trivial

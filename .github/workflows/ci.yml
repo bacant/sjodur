@@ -78,7 +78,7 @@ jobs:
         run: pnpm licenses:check
 
       - name: Check message catalogs
-        # Same keys and placeholders in every language; the backend reads these files too (docs/i18n.md).
+        # Same keys and placeholders in every language; the backend reads these files too (docs/reference/message-catalogs.md).
         run: pnpm i18n:check
 
       - name: Lint
@@ -89,3 +89,19 @@ jobs:
 
       - name: Build
         run: pnpm build
+
+  docs:
+    name: Documentation
+    runs-on: ubuntu-latest
+    env:
+      VALE_VERSION: v3.33.1
+    steps:
+      - name: Check out
+        uses: actions/checkout@v4
+
+      - name: Install Vale
+        run: go install "github.com/vale-cli/vale/v3/cmd/vale@$VALE_VERSION"
+
+      - name: Check house rules
+        # The rules are in .vale/styles/Sjodur and explained in docs/reference/documentation-rules.md.
+        run: '"$(go env GOPATH)/bin/vale" .'

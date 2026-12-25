@@ -1,0 +1,12 @@
+extends: existence
+message: "'%s' describes a plan. Reference pages state only what the code does today; plans belong in the roadmap or an issue."
+level: error
+ignorecase: true
+tokens:
+  - coming soon
+  - in the future
+  - planned
+  - for now
+  - later step
+  - will be added
+  - will ship

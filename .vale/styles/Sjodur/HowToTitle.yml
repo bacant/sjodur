@@ -1,0 +1,10 @@
+extends: existence
+message: "Start the title with a verb in the imperative ('Add …'), not with '%s'."
+level: error
+scope: heading.h1
+nonword: true
+ignorecase: true
+tokens:
+  - '^how to\b'
+  - '^(?:the|an?|about|guide)\b'
+  - '^\w+ing\b'

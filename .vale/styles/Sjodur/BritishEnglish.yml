@@ -1,0 +1,29 @@
+extends: substitution
+message: "The documentation uses British spelling: '%s' instead of '%s'."
+level: error
+ignorecase: true
+action:
+  name: replace
+swap:
+  authorization: authorisation
+  authorize: authorise
+  authorized: authorised
+  behavior: behaviour
+  catalogue: catalog
+  center: centre
+  color: colour
+  colors: colours
+  customize: customise
+  initialize: initialise
+  initialized: initialised
+  internationalization: internationalisation
+  localization: localisation
+  localize: localise
+  optimize: optimise
+  organization: organisation
+  recognize: recognise
+  serialize: serialise
+  serialized: serialised
+  synchronize: synchronise
+exceptions:
+  - Authorization Code
