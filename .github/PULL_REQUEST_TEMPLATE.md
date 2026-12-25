@@ -1,4 +1,4 @@
-<!-- Title in Conventional Commits format, e.g. "feat(web): add category filter to transaction list" -->
+<!-- Title in Conventional Commits format, e.g. "feat(web): add category filter to transaction list". It becomes the commit message on main, and CI checks it. -->
 
 ## Summary
 
@@ -13,7 +13,7 @@ Closes #
 - [ ] Refactoring (no behaviour change)
 - [ ] Documentation
 - [ ] Build, CI or tooling
-- [ ] Breaking change to the public API (needs a `BREAKING CHANGE:` footer and a Discussion)
+- [ ] Breaking change to the public API (needs `!` in the title and a Discussion)
 
 ## How was this tested?
 

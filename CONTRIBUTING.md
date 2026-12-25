@@ -45,7 +45,14 @@ We use [Conventional Commits](https://www.conventionalcommits.org):
 - **Types:** `feat`, `fix`, `docs`, `refactor`, `test`, `perf`, `build`, `ci`, `chore`
 - **Scopes:** `backend`, `web`, `mobile`, `api`, `db`, `docs`, `infra` (omit if the change is global)
 - Summary in the imperative mood, lower-case, no trailing period: `feat(web): add category filter to transaction list`
-- Reference a breaking change of the public API with a `BREAKING CHANGE:` footer. Breaking changes require a major version bump of the API and a note in the changelog.
+- At most 100 characters in the first line
+- Mark a breaking change of the public API with `!` before the colon: `feat(api)!: rename amount field`. A `BREAKING CHANGE:` footer alone is not enough, because the squash merge keeps only the title. Breaking changes require a major version bump of the API and a note in the changelog.
+
+The title of your pull request is what ends up on `main`, so CI checks it. To have your local commits checked as well, enable the hook once per clone:
+
+```bash
+git config core.hooksPath .githooks
+```
 
 ## Sign-off
 

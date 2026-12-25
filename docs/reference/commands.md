@@ -9,6 +9,8 @@
 | `./gradlew build` | production build of both halves |
 | `./gradlew clean` | deletes `backend/build` and `frontend/dist` |
 | `vale .` | checks the documentation |
+| `git config core.hooksPath .githooks` | checks the message of every local commit from now on |
+| `.githooks/check-message.sh --title "…"` | checks a pull request title |
 
 The build looks for `pnpm` on the `PATH` and in the usual install locations. `-Ppnpm.path=…` overrides the result.
 
@@ -51,5 +53,7 @@ With `NODE_ENV=production`, the frontend server starts only with production secr
 | Backend | `spotlessCheck`, `check` |
 | Frontend | `licenses:check`, `i18n:check`, `lint`, `test`, `build` |
 | Documentation | `vale .` |
+
+`.github/workflows/pr-title.yml` checks the title of a pull request against the [commit message rules](../../CONTRIBUTING.md#commit-messages), also after it was edited. Pull requests from Dependabot are skipped.
 
 `.github/workflows/release.yml` builds and publishes both images for every tag that starts with `v`.
