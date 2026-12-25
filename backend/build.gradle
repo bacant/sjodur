@@ -69,7 +69,7 @@ processResources {
 	def locales = file("$projectDir/../frontend/locales")
 	doFirst {
 		if (fileTree(locales) { include '*.json' }.isEmpty()) {
-			throw new GradleException("No message catalogs (*.json) in $locales – see docs/i18n.md")
+			throw new GradleException("No message catalogs (*.json) in $locales – see docs/reference/message-catalogs.md")
 		}
 	}
 	from(locales) {

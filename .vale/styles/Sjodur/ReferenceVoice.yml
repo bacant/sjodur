@@ -1,0 +1,11 @@
+extends: existence
+message: "'%s' is advice or narration. Reference pages describe; move this to a how-to guide or an explanation."
+level: error
+ignorecase: true
+tokens:
+  - we
+  - our
+  - us
+  - let's
+  - you should
+  - we recommend

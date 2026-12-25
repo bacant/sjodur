@@ -16,7 +16,7 @@ export function formatMoney(amount: string | number, currency = "EUR", locale = 
   return new Intl.NumberFormat(locale, { style: "currency", currency }).format(value);
 }
 
-/** Gains are teal (glacier), losses amber – never red vs. green, see docs/brand. */
+/** Gains are teal (glacier), losses amber – never red vs. green, see docs/reference/design-tokens.md. */
 export function amountTone(amount: string | number): AmountTone {
   const value = typeof amount === "number" ? amount : Number(amount);
   if (!Number.isFinite(value) || value === 0) return "neutral";

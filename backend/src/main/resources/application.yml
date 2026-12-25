@@ -21,7 +21,7 @@ spring:
     oauth2:
       resourceserver:
         jwt:
-          # Must match the "iss" claim of the tokens exactly (see docs/auth.md on the issuer pitfall).
+          # Must match the "iss" claim of the tokens exactly (see docs/explanation/authentication.md).
           issuer-uri: ${SJODUR_OIDC_ISSUER:http://localhost:8081/realms/sjodur}
           # Tokens without this audience are rejected; Keycloak adds it through the audience mapper.
           audiences: sjodur-api

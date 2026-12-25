@@ -1,0 +1,30 @@
+name: PR title
+
+# Pull requests are squash-merged and the title becomes the commit message on main.
+# A workflow of its own, so that editing a title does not run the whole CI again.
+on:
+  pull_request:
+    types: [opened, edited, synchronize, reopened]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pr-title-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  title:
+    name: PR title
+    # Dependabot's prefixes are set in .github/dependabot.yml; a skipped job counts as passed.
+    if: github.event.pull_request.user.login != 'dependabot[bot]'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out
+        uses: actions/checkout@v4
+
+      - name: Check Conventional Commits
+        # Through the environment: a title is untrusted input and must not end up in the script.
+        env:
+          TITLE: ${{ github.event.pull_request.title }}
+        run: .githooks/check-message.sh --title "$TITLE"

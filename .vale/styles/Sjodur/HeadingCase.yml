@@ -1,0 +1,26 @@
+extends: capitalization
+message: "Write the heading '%s' in sentence case."
+level: error
+scope: heading
+match: $sentence
+threshold: 0.8
+exceptions:
+  - ADR
+  - API
+  - CI
+  - CSRF
+  - Compose
+  - Docker
+  - ESLint
+  - Gradle
+  - GitHub
+  - HTTP
+  - JSON
+  - Keycloak
+  - Redis
+  - Sjodur
+  - Spring
+  - UI
+  - Vale
+  - Vike
+  - Diátaxis

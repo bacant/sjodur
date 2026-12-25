@@ -14,7 +14,7 @@ Please search existing issues and discussions before opening a new one.
 
 ## Development setup
 
-Follow the *Getting started* section in the [README](README.md). In short: Java 21+, Node.js 22+ with pnpm, Docker, then `docker compose up`, `./gradlew bootRun` and `pnpm dev`.
+Follow the tutorial [Run Sjodur locally](docs/tutorials/run-sjodur-locally.md). All commands are listed in [Commands](docs/reference/commands.md).
 
 If something in the setup instructions does not work on your machine, that is a bug in the docs – please report it.
 
@@ -34,7 +34,7 @@ If something in the setup instructions does not work on your machine, that is a 
 
 We use [Conventional Commits](https://www.conventionalcommits.org):
 
-```
+```text
 <type>(<scope>): <summary>
 
 <body – optional, explains why>
@@ -45,7 +45,14 @@ We use [Conventional Commits](https://www.conventionalcommits.org):
 - **Types:** `feat`, `fix`, `docs`, `refactor`, `test`, `perf`, `build`, `ci`, `chore`
 - **Scopes:** `backend`, `web`, `mobile`, `api`, `db`, `docs`, `infra` (omit if the change is global)
 - Summary in the imperative mood, lower-case, no trailing period: `feat(web): add category filter to transaction list`
-- Reference a breaking change of the public API with a `BREAKING CHANGE:` footer. Breaking changes require a major version bump of the API and a note in the changelog.
+- At most 100 characters in the first line
+- Mark a breaking change of the public API with `!` before the colon: `feat(api)!: rename amount field`. A `BREAKING CHANGE:` footer alone is not enough, because the squash merge keeps only the title. Breaking changes require a major version bump of the API and a note in the changelog.
+
+The title of your pull request is what ends up on `main`, so CI checks it. To have your local commits checked as well, enable the hooks once per clone. They check the commit message and, with [Vale](docs/how-to/write-documentation.md#3-check-it-with-vale), the Markdown files you commit:
+
+```bash
+git config core.hooksPath .githooks
+```
 
 ## Sign-off
 
@@ -70,7 +77,7 @@ By contributing you agree that your contributions are licensed under the project
 - Formatting is enforced with Spotless; run `./gradlew spotlessApply` before committing.
 - Package by feature (`transactions`, `forecast`, `portfolio`), not by layer. Each feature owns its controller, service, repository and DTOs.
 - Domain logic lives in services, not in controllers or entities. Controllers translate HTTP to and from the domain and nothing else.
-- Every endpoint is documented through its OpenAPI annotations; the generated spec in `docs/api/` must be updated in the same PR (`./gradlew generateOpenApiDocs`).
+- Every endpoint is listed in [HTTP endpoints](docs/reference/http-endpoints.md), updated in the same PR. A generated OpenAPI specification does not exist yet.
 - Validate input at the boundary (`jakarta.validation`), fail fast, and never leak stack traces or internal identifiers to clients.
 - Money is never a `double`. Use `BigDecimal` for amounts and store currency codes explicitly (ISO 4217).
 
@@ -91,6 +98,13 @@ We would rather merge a small change with tests than a large one without.
 - Tests are deterministic. No sleeps, no reliance on the current date or on external services. Use fixed clocks and fixtures.
 - Run everything before opening a PR: `./gradlew check` in `backend/`, `pnpm test` in `frontend/`.
 
+## Documentation
+
+The documentation in `docs/` follows [Diátaxis](https://diataxis.fr): tutorials, how-to guides, reference and explanation are separate pages. Change it in the same pull request as the code it describes.
+
+- [Write documentation](docs/how-to/write-documentation.md) helps you choose the right kind of page.
+- `vale .` checks the house rules and runs in CI. [Documentation rules](docs/reference/documentation-rules.md) lists them.
+
 ## Database migrations
 
 - Schema changes are Flyway migrations in `backend/src/main/resources/db/migration/`, named `V<yyyyMMddHHmm>__<description>.sql`.
@@ -104,7 +118,7 @@ The REST API is a contract with the web app, the planned mobile app and anyone w
 
 - Additive changes (new fields, new endpoints) are fine within a major version.
 - Removing or renaming fields, changing types or semantics is a breaking change: it needs a Discussion, a deprecation period with a `Deprecation` header, and a major version bump.
-- Keep the OpenAPI spec the single source of truth. If the spec and the behaviour disagree, the behaviour is the bug.
+- [HTTP endpoints](docs/reference/http-endpoints.md) describes the contract. If it and the behaviour disagree, one of them is a bug: fix it in the same PR.
 
 ## Pull request checklist
 
@@ -113,10 +127,10 @@ Before requesting a review, please confirm:
 - [ ] The change is scoped to one concern and linked to an issue or discussion
 - [ ] Tests added or updated, and the full local check passes
 - [ ] Formatting and lint checks pass (`spotlessApply`, `pnpm lint`)
-- [ ] OpenAPI spec regenerated if an endpoint changed
+- [ ] `docs/reference/http-endpoints.md` updated if an endpoint changed
 - [ ] New or changed UI text is available through i18n in at least English
 - [ ] Database changes come as a new, backwards-compatible migration
-- [ ] Documentation updated (README, ADR, or inline docs) where behaviour or setup changed
+- [ ] Documentation updated where behaviour or setup changed, and `vale .` reports no errors
 - [ ] Commits are signed off and follow Conventional Commits
 
 ## Architecture decisions
@@ -125,7 +139,7 @@ Decisions with lasting consequences (framework choices, data model boundaries, a
 
 ## Reporting security issues
 
-Please do not report security vulnerabilities through public issues, discussions or pull requests. Send a description of the issue, steps to reproduce and, if possible, a suggested fix to **security@<your-domain>**. You will receive an acknowledgement within a few days, and we will work with you on a fix and a coordinated disclosure. We credit reporters in the release notes unless they prefer otherwise.
+Please do not report security vulnerabilities through public issues, discussions or pull requests. [SECURITY.md](SECURITY.md) describes the private way and what happens next.
 
 ## Code of conduct
 

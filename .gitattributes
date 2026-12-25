@@ -1,0 +1,2 @@
+# Shell scripts run on every platform only with Unix line endings.
+/.githooks/* text eol=lf

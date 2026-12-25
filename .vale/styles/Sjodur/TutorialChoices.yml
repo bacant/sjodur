@@ -1,0 +1,11 @@
+extends: existence
+message: "'%s' offers a choice. A tutorial leads along one path; move alternatives to a how-to guide."
+level: error
+ignorecase: true
+tokens:
+  - alternatively
+  - optionally
+  - or you can
+  - if you prefer
+  - if you want
+  - you could also
