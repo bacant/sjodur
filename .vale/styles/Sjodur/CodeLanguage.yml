@@ -1,0 +1,19 @@
+extends: script
+message: "Name the language of this code block; use 'text' for output and diagrams."
+level: error
+scope: raw
+script: |
+  text := import("text")
+  matches := []
+  open := false
+  pos := 0
+  for line in text.split(scope, "\n") {
+    trimmed := text.trim_space(line)
+    if text.has_prefix(trimmed, "```") {
+      if !open && trimmed == "```" {
+        matches = append(matches, {begin: pos, end: pos + len(line)})
+      }
+      open = !open
+    }
+    pos += len(line) + 1
+  }

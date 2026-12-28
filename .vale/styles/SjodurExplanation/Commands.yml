@@ -1,0 +1,7 @@
+extends: existence
+message: "Explanation pages contain no commands to run. Move them to a how-to guide and link to it."
+level: error
+scope: raw
+nonword: true
+tokens:
+  - '```(?:bash|sh|shell|console)\b'

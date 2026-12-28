@@ -1,0 +1,11 @@
+extends: existence
+message: "Name the link's target instead of '%s'."
+level: error
+scope: link
+ignorecase: true
+tokens:
+  - click here
+  - here
+  - this link
+  - this page
+  - read more

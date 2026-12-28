@@ -1,0 +1,8 @@
+# The scopes from CONTRIBUTING.md. Keep both lists in step.
+extends: existence
+message: "'%s' is not one of our scopes: backend, web, mobile, api, db, docs, infra."
+level: error
+scope: subject
+nonword: true
+raw:
+  - '(?<=^\w+\()(?!(?:backend|web|mobile|api|db|docs|infra)\))[^()]+(?=\))'
