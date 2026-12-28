@@ -1,0 +1,8 @@
+# The types from CONTRIBUTING.md. Keep both lists in step.
+extends: existence
+message: "'%s' is not one of our types: feat, fix, docs, refactor, test, perf, build, ci, chore."
+level: error
+scope: subject
+nonword: true
+raw:
+  - '^(?!(?i:feat|fix|docs|refactor|test|perf|build|ci|chore)[(!:])\w+(?=(?:\([^()]*\))?!?:)'

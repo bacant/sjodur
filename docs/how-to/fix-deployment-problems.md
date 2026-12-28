@@ -30,4 +30,4 @@ The DNS record does not point at the host yet, or port 80 is blocked. The ACME H
 
 ## Keycloak is unhealthy for minutes on the first start
 
-This is normal while it initialises its database and imports the realm. The health check allows 90 seconds before it starts counting failures.
+The delay is normal while it initialises its database and imports the realm. The health check allows 90 seconds before it starts counting failures.

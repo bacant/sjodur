@@ -83,7 +83,7 @@ The last line looks similar to this:
 2026-12-25 14:20:16.952 [127.0.0.1|d219b4a7-…]  INFO [897144de44427ae435d1870e3a6164d2] [http-nio-8080-exec-3] [|] request: GET /api/me -> 200 (1 ms)
 ```
 
-You can see Anna's user id again, followed by the trace id of the request. The first terminal shows a line from the frontend server with the same trace id: one request, two services, one id.
+Notice that Anna's user id is there again, followed by the trace id of the request. The first terminal shows a line from the frontend server with the same trace id: one request, two services, one id.
 
 Your anonymous call from step 3 is missing here. The backend rejects such requests before they reach the request log.
 

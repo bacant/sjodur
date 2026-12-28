@@ -51,4 +51,4 @@ The backend therefore gets two settings: the public issuer for the comparison an
 
 ## Mobile clients
 
-A native app has no origin server and can protect tokens in the keychain of the operating system. It would talk to Keycloak and the backend directly, with the public client `sjodur-mobile`. The backend needs no change for that, since it only ever sees bearer tokens.
+A native app has no origin server and can protect tokens in the keychain of the operating system. It would talk to Keycloak and the backend directly, with the public client `sjodur-mobile`. The backend needs no change for that, because it only ever sees bearer tokens.

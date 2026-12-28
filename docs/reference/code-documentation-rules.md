@@ -2,7 +2,7 @@
 
 The rules run as part of `./gradlew check` and `pnpm lint`, and thus in the CI jobs *Backend* and *Frontend*. Every violation is an error. For advice on the content, see [Document code](../how-to/document-code.md).
 
-The tools check that a comment exists and is well-formed, not whether it is useful or true.
+The tools check that a comment exists and is well-formed, not whether it is useful or true. The wording is checked by Vale in the CI job *Documentation*, see [Documentation rules](documentation-rules.md).
 
 ## Java
 

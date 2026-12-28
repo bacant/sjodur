@@ -23,8 +23,14 @@ jobs:
       - name: Check out
         uses: actions/checkout@v4
 
+      - name: Set up Vale
+        uses: ./.github/actions/setup-vale
+
       - name: Check Conventional Commits
         # Through the environment: a title is untrusted input and must not end up in the script.
         env:
           TITLE: ${{ github.event.pull_request.title }}
-        run: .githooks/check-message.sh --title "$TITLE"
+        run: |
+          # Written by GitHub's revert button.
+          case $TITLE in 'Revert "'*) exit 0 ;; esac
+          printf '%s\n' "$TITLE" | vale --path=COMMIT_EDITMSG

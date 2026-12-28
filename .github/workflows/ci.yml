@@ -93,15 +93,13 @@ jobs:
   docs:
     name: Documentation
     runs-on: ubuntu-latest
-    env:
-      VALE_VERSION: v3.33.1
     steps:
       - name: Check out
         uses: actions/checkout@v4
 
-      - name: Install Vale
-        run: go install "github.com/vale-cli/vale/v3/cmd/vale@$VALE_VERSION"
+      - name: Set up Vale
+        uses: ./.github/actions/setup-vale
 
-      - name: Check house rules
-        # The rules are in .vale/styles/Sjodur and explained in docs/reference/documentation-rules.md.
-        run: '"$(go env GOPATH)/bin/vale" .'
+      - name: Check documentation and comments
+        # The rules are in .vale.ini and explained in docs/reference/documentation-rules.md.
+        run: vale .

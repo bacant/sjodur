@@ -6,9 +6,9 @@ import type { AppEnv } from "./env";
 /**
  * Logging for the frontend server.
  *
- * Production: one JSON object per line with the same field names Spring Boot's ECS
- * structured logging uses (@timestamp, log.level, message, service.name, trace.id),
- * so backend and frontend logs can be searched together.
+ * Production: one JSON object per line with ECS field names (@timestamp, log.level, message,
+ * service.name), so backend and frontend logs can be searched together. Only the trace id
+ * differs: trace.id here, traceId in the backend.
  * Development: human-readable, coloured lines via pino-pretty.
  *
  * Every request gets a W3C trace context: an incoming `traceparent` is continued, otherwise

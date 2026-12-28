@@ -1,0 +1,8 @@
+# Replaces Commitlint.SubjectCase, which also rejects names such as OpenAPI.
+extends: existence
+message: "Start the summary in lower case, not with '%s'."
+level: error
+scope: subject
+nonword: true
+raw:
+  - '(?<=^\w+(?:\([^()]*\))?!?: )[A-Z][a-z]*(?= |$)'

@@ -18,15 +18,15 @@ The documentation consisted of one long page per topic. Each mixed instructions,
 
 ## Considered options
 
-1. Diátaxis as the structure, Vale with rules of our own
+1. Diátaxis as the structure, Vale with a few rules of our own and selected packages
 2. Diátaxis, Vale with a published style such as Google or Microsoft
 3. One page per topic as before, with a written style guide
 
 ## Decision
 
-We chose **Diátaxis with a small Vale style of our own**.
+We chose **Diátaxis with a small Vale style of our own, supplemented by selected packages**.
 
-Diátaxis answers where a text belongs with a question about the reader, which works without knowing the project. Vale can enforce part of that separation, because it applies different rules to different directories. Published styles bring hundreds of rules, contradict our British spelling and would need more exceptions than we have rules.
+Diátaxis answers where a text belongs with a question about the reader, which works without knowing the project. Vale can enforce part of that separation, because it applies different rules to different directories. Published styles bring hundreds of rules, contradict our British spelling and would need more exceptions than we have rules. Packages with one narrow purpose do fit: `GlobalEnglish` for readers whose first language is not English, `Diataxis` for the kinds of pages, `Comments` for comments in the code and `Commits` for commit messages. They are pinned to fixed versions, and rules that contradict our way of writing are switched off with a reason in `.vale.ini`.
 
 The documentation stays plain Markdown in the repository. A generated website can be added without moving a page.
 
@@ -35,13 +35,13 @@ The documentation stays plain Markdown in the repository. A generated website ca
 **Good**
 
 - Every page has one purpose, and the directory states it
-- Reference pages may not mention plans, which was the main source of false statements
+- Reference pages must not mention plans, which was the main source of false statements
 - Formal remarks come from CI instead of from reviewers
 
 **Bad / accepted trade-offs**
 
 - A topic is spread over several pages that have to link to each other
-- Contributors need another tool, or wait for CI
+- Contributors need another tool and have to download its packages once, or wait for CI
 - Vale checks wording, not truth: whether a command works or a link leads anywhere still has to be tried
 
 ## More information

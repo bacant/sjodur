@@ -8,9 +8,10 @@
 | `./gradlew check` | backend checks, frontend lint and unit tests |
 | `./gradlew build` | production build of both halves |
 | `./gradlew clean` | deletes `backend/build` and `frontend/dist` |
-| `vale .` | checks the documentation |
-| `git config core.hooksPath .githooks` | enables the hooks: they check the message and the Markdown files of every local commit |
-| `.githooks/check-message.sh --title "…"` | checks a pull request title |
+| `vale sync` | downloads the Vale packages; needed after cloning and after a change of `.vale.ini` |
+| `vale .` | checks documentation and comments |
+| `git config core.hooksPath .githooks` | enables the hooks: they check the message, the documentation and the comments of every local commit |
+| `echo "…" \| vale --path=COMMIT_EDITMSG` | checks a commit message or a pull request title |
 
 The build looks for `pnpm` on the `PATH` and in the usual install locations. `-Ppnpm.path=…` overrides the result.
 

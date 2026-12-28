@@ -1,0 +1,21 @@
+name: Set up Vale
+description: Installs a fixed Vale release and the packages named in .vale.ini.
+runs:
+  using: composite
+  steps:
+    - name: Install Vale
+      shell: bash
+      env:
+        VERSION: 3.33.1
+        SHA256: 72ea3b5b3fd73a06c036e30327feba0d0f90b76bb0921164be389f3feeea6bf1
+      run: |
+        archive="vale_${VERSION}_Linux_64-bit.tar.gz"
+        cd "$RUNNER_TEMP"
+        curl -sSfL --retry 3 -O "https://github.com/vale-cli/vale/releases/download/v$VERSION/$archive"
+        echo "$SHA256  $archive" | sha256sum --check
+        mkdir -p vale-bin && tar -xzf "$archive" -C vale-bin vale
+        echo "$RUNNER_TEMP/vale-bin" >>"$GITHUB_PATH"
+
+    - name: Download packages and grammars
+      shell: bash
+      run: vale sync

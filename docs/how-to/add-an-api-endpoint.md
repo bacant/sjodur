@@ -5,7 +5,7 @@ This guide adds `GET /api/currencies/{code}` as an example. Replace the feature 
 ## Before you start
 
 - The system runs locally, see [Run Sjodur locally](../tutorials/run-sjodur-locally.md).
-- You know which roles may call the endpoint.
+- You know which roles are allowed to call the endpoint.
 
 ## 1. Create a package for the feature
 
@@ -74,7 +74,7 @@ class CurrencyController {
 }
 ```
 
-## 2. Decide who may call it
+## 2. Decide who can call it
 
 Everything below `/api` requires a valid token without further configuration.
 

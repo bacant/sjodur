@@ -30,7 +30,7 @@ sjodur/
 ├── docs/                    this documentation
 ├── .github/                 CI, image release, issue and PR templates
 ├── .githooks/               local checks of commit messages and documentation
-├── .vale/                   house rules for the documentation
+├── .vale/                   our own Vale rules; the packages are in `.vale.ini`
 └── build.gradle             root build that drives both halves
 ```
 

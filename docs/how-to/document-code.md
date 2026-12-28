@@ -56,6 +56,12 @@ cd backend && ./gradlew compileJava checkstyleMain
 cd frontend && pnpm lint
 ```
 
+The wording, in the repository root:
+
+```bash
+vale .
+```
+
 ## Make an exception
 
 Switch a rule off for one place and give the reason. In Java:

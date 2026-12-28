@@ -23,7 +23,7 @@ git tag v1.0.0
 git push origin v1.0.0
 ```
 
-This creates `ghcr.io/bacant/sjodur-frontend` and `ghcr.io/bacant/sjodur-backend` with the tags `1.0.0`, `1.0` and `latest`. In a fork, the owner is your account.
+The release workflow creates `ghcr.io/bacant/sjodur-frontend` and `ghcr.io/bacant/sjodur-backend` with the tags `1.0.0`, `1.0` and `latest`. In a fork, the owner is your account.
 
 Make the packages public in the GitHub package settings, or run `docker login ghcr.io` with a token on the host.
 
