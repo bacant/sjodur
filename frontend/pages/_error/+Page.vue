@@ -1,3 +1,4 @@
+<!-- Shown by Vike for unknown routes (404) and for errors while rendering (500). https://vike.dev/error-page -->
 <template>
   <section class="max-w-xl">
     <p class="text-sm font-semibold uppercase tracking-[0.18em] text-muted">{{ is404 ? "404" : "500" }}</p>

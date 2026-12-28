@@ -2,18 +2,21 @@ import * as oidc from "openid-client";
 import type { AuthConfig } from "./config";
 import type { SessionUser } from "./session";
 
+/** What the authorisation request carries. The matching secrets stay in the signed login cookie. */
 export interface LoginParams {
   state: string;
   nonce: string;
   codeChallenge: string;
 }
 
+/** What the login cookie remembered, to verify the answer of the identity provider. */
 export interface CallbackParams {
   codeVerifier: string;
   state: string;
   nonce: string;
 }
 
+/** The tokens of one user, independent of the OIDC library. */
 export interface TokenSet {
   accessToken: string;
   refreshToken?: string;

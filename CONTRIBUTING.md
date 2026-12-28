@@ -103,6 +103,7 @@ We would rather merge a small change with tests than a large one without.
 The documentation in `docs/` follows [Diátaxis](https://diataxis.fr): tutorials, how-to guides, reference and explanation are separate pages. Change it in the same pull request as the code it describes.
 
 - [Write documentation](docs/how-to/write-documentation.md) helps you choose the right kind of page.
+- Comments in the code are checked by the build: [Document code](docs/how-to/document-code.md) shows what to write.
 - `vale .` checks the house rules and runs in CI. [Documentation rules](docs/reference/documentation-rules.md) lists them.
 
 ## Database migrations

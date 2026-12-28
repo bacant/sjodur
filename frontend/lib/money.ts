@@ -6,8 +6,10 @@
  * do arithmetic on floats in the frontend; let the backend compute.
  */
 
+/** How an amount is presented: as income, as an expense or without a colour. */
 export type AmountTone = "gain" | "loss" | "neutral";
 
+/** Formats an amount with its currency symbol. Throws a TypeError if the amount is not a number. */
 export function formatMoney(amount: string | number, currency = "EUR", locale = "de-DE"): string {
   const value = typeof amount === "number" ? amount : Number(amount);
   if (!Number.isFinite(value)) {

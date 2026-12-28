@@ -23,6 +23,7 @@ export interface Session {
   createdAt: number;
 }
 
+/** Where sessions live. Implementations have to make tryLock atomic across all instances that share the store. */
 export interface SessionStore {
   get(id: string): Promise<Session | null>;
   /** Stores or replaces a session; it expires after ttlSeconds. */
@@ -36,10 +37,12 @@ export interface SessionStore {
   unlock(key: string): Promise<void>;
 }
 
+/** Session id with 256 random bits. It is the only credential the browser holds, so it must not be guessable. */
 export function newSessionId(): string {
   return randomBytes(32).toString("base64url");
 }
 
+/** CSRF token with 256 random bits, created once per session. */
 export function newCsrfToken(): string {
   return randomBytes(32).toString("base64url");
 }
@@ -128,6 +131,7 @@ export class RedisSessionStore implements SessionStore {
   }
 }
 
+/** Redis if REDIS_URL is set, memory otherwise. */
 export async function createSessionStore(config: AuthConfig): Promise<SessionStore> {
   if (config.redisUrl) {
     return RedisSessionStore.connect(config.redisUrl);

@@ -55,6 +55,7 @@ export const logger: Logger = pino(options);
 
 const TRACEPARENT = /^00-([0-9a-f]{32})-([0-9a-f]{16})-([0-9a-f]{2})$/;
 
+/** Reads a W3C traceparent header. Returns null for anything invalid, including the all-zero ids the standard forbids. */
 export function parseTraceparent(value: string | undefined | null): { traceId: string; parentId: string } | null {
   if (!value) return null;
   const match = TRACEPARENT.exec(value.trim().toLowerCase());
@@ -74,6 +75,7 @@ export function nextTraceparent(incoming?: string | null): { traceId: string; sp
 
 const QUIET_PATHS = /^\/(assets\/|favicon|brand\/|apple-touch-icon)/;
 
+/** Middleware that starts or continues the trace and writes one log line per request. */
 export function requestLogging(): MiddlewareHandler<AppEnv> {
   return async (c, next) => {
     const start = performance.now();
@@ -112,6 +114,7 @@ export function requestLogging(): MiddlewareHandler<AppEnv> {
   };
 }
 
+/** Body of POST /log/client. Comes from the browser, so every field has to be checked before use. */
 export interface ClientErrorReport {
   message: string;
   stack?: string;

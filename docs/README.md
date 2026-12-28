@@ -22,6 +22,7 @@ Development:
 - [Change the Keycloak realm](how-to/change-the-keycloak-realm.md)
 - [Log from backend code](how-to/log-from-backend-code.md)
 - [Trace a request](how-to/trace-a-request.md)
+- [Document code](how-to/document-code.md)
 - [Write documentation](how-to/write-documentation.md)
 
 Operations:
@@ -41,7 +42,8 @@ Operations:
 - [Logging](reference/logging.md)
 - [Message catalogs](reference/message-catalogs.md)
 - [Design tokens](reference/design-tokens.md)
-- [Documentation rules](reference/documentation-rules.md)
+- [Documentation rules](reference/documentation-rules.md) for pages
+- [Code documentation rules](reference/code-documentation-rules.md) for comments
 
 ## Explanation
 

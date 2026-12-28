@@ -1,3 +1,4 @@
+<!-- Language buttons in the header. The choice lives in memory only: a reload returns to the default. -->
 <template>
   <div role="group" :aria-label="t('locale.label')" class="flex gap-1">
     <button

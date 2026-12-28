@@ -9,6 +9,7 @@ sjodur/
 │   │   ├── logging/         request log, log context, e-mail digests
 │   │   └── security/        resource server, role mapping, /api/me
 │   ├── src/main/resources/  application*.yml, logback-spring.xml
+│   ├── config/checkstyle/   rules for Javadoc
 │   └── Dockerfile           built from the repository root
 ├── frontend/                Vue 3 and Vike, served by Hono
 │   ├── pages/               file-based routes and Vike hooks (+ files)
