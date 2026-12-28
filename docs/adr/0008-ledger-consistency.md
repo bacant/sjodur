@@ -37,7 +37,7 @@ Every ledger write is **one database transaction** that
 1. inserts the transaction and its postings,
 2. verifies the invariants – at least two postings, zero sum per currency, zero sum in base
    units – through deferred constraint triggers that fire at commit,
-3. marks the affected accounts' snapshots invalid from the booking date (`invalid_from`),
+3. marks the affected accounts' snapshots invalid from the booking date (`snapshot_invalid_from`),
 4. writes the audit record,
 5. writes the domain event (`TransactionBooked`, `TransactionReversed`, …) into the outbox.
 
