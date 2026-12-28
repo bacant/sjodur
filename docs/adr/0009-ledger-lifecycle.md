@@ -1,13 +1,13 @@
-# ADR-0008: Ledger lifecycle – day close, corrections, guardian, retention
+# ADR-0009: Ledger lifecycle – day close, corrections, guardian, retention
 
 - **Status:** accepted
 - **Date:** 2026-10-04
 - **Deciders:** project maintainers
-- **Related:** ADR-0003, ADR-0004, ADR-0007, `docs/data-model.md`
+- **Related:** ADR-0004, ADR-0005, ADR-0008, `docs/design/data-model.md`
 
 ## Context and problem statement
 
-A ledger that can be edited at will cannot be trusted: a balance shown in March may silently
+A ledger that can be edited at will cannot be trusted: a balance shown in March can silently
 change in May. Accounting answers this with period closes and correcting entries. At the same
 time a household app must stay forgiving – a wrongly generated standing-order series should
 be fixable without a trail of twenty reversals – and it must not keep every receipt forever.
@@ -16,10 +16,10 @@ be fixable without a trail of twenty reversals – and it must not keep every re
 
 ### 1. Day close makes the past immutable
 
-- The nightly job writes balance snapshots (ADR-0004). A day becomes **final** once it is
+- The nightly job writes balance snapshots (ADR-0005). A day becomes **final** once it is
   older than the household's close lag (`close_lag_days`, default 3, so late bank bookings
   can still land); `ledger_close.closed_through` records the last final day. Younger days are
-  provisional and may be rebuilt freely.
+  provisional and can be rebuilt freely.
 - Transactions and postings with a booking date on or before `closed_through` are
   **immutable**: database triggers reject `UPDATE` and `DELETE` on them, and the application
   does not offer edit controls. The application role has no `DELETE` privilege on ledger
@@ -36,7 +36,7 @@ Balances of closed days never change; the correction appears where it was made.
 ### 3. Reopening is the exception, and it is loud
 
 For cases where reversals would be absurd (a standing order that generated twelve wrong
-entries, an import run with a shifted column), an `OWNER` may **reopen** from a date with a
+entries, an import run with a shifted column), an `OWNER` can **reopen** from a date with a
 mandatory reason. Reopening
 
 - writes an audit record (`LEDGER_REOPENED`, actor, reason, from-date),
@@ -66,7 +66,7 @@ privileges cannot – changes made directly in the database or a bug in the appl
   posting in a closed day breaks the chain at that day and every day after.
 - **Invariants.** Zero sums per currency and in base units for every transaction, at least two
   postings, no posting on an archived account after its `closed_on`.
-- **Snapshots vs. postings.** Provisional snapshots are recomputed and compared; final ones are
+- **Snapshots versus postings.** Provisional snapshots are recomputed and compared; final ones are
   covered by the chain.
 - **Boundaries.** The retention boundary (below) and reopen audit records match the chain.
 
@@ -86,8 +86,8 @@ Each household has a retention policy, default **10 years, configurable** (inclu
 3. offers (default: requires) an export of the affected transactions as a downloadable
    archive before anything is removed,
 4. physically deletes the transactions and postings of the range with a dedicated database
-   role, keeps the final snapshots and their chain hashes, and records `archive_boundary`
-   with the chain hash at the boundary so the retained chain still verifies,
+   role and keeps the final snapshots and their chain hashes. It records `archive_boundary`
+   with the chain hash at the boundary, so the retained chain still verifies,
 5. writes an audit record with counts and the export's hash.
 
 Attachments and audit records have their own retention settings (defaults: attachments

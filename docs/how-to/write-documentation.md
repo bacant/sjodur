@@ -9,7 +9,7 @@
 | needs a fact while working | reference | `docs/reference/` |
 | wants to understand the reasons | explanation | `docs/explanation/` |
 
-If a page answers two of these, split it and link the halves. A decision with lasting consequences is an [architecture decision record](../adr/README.md) instead.
+If a page answers two of these, split it and link the halves. A decision with lasting consequences is an [architecture decision record](../adr/README.md) instead. A concept for something that is not built yet goes to `docs/design/`; once it is built, its facts move to the reference.
 
 ## 2. Write it
 

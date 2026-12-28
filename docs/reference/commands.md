@@ -5,6 +5,7 @@
 | Command | Effect |
 |---|---|
 | `./gradlew dev` | runs infrastructure, backend and frontend together; Ctrl+C stops backend and frontend |
+| `./gradlew infraDown` | stops and removes the infrastructure containers; the data stays |
 | `./gradlew check` | backend checks, frontend lint and unit tests |
 | `./gradlew build` | production build of both halves |
 | `./gradlew clean` | deletes `backend/build` and `frontend/dist` |

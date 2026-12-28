@@ -1,15 +1,15 @@
-# ADR-0003: Double-entry ledger with postings, invisible in the UI
+# ADR-0004: Double-entry ledger with postings, invisible in the UI
 
 - **Status:** accepted
 - **Date:** 2026-10-03
 - **Deciders:** project maintainers
-- **Related:** `docs/features.md`, `docs/data-model.md`, ADR-0004, ADR-0005 (base amounts)
+- **Related:** `docs/design/features.md`, `docs/design/data-model.md`, ADR-0005, ADR-0006 (base amounts)
 
 ## Context and problem statement
 
 Sjodur has to record ordinary household expenses, transfers between accounts, split
 purchases, loans, foreign-currency card payments, and – later – securities trades with fees,
-taxes and withholding tax, all for a household whose reporting currency may change.
+taxes and withholding tax, all for a household whose reporting currency can change.
 Household apps usually store single entries with a category and treat transfers, splits and
 investments as special cases. Each special case is another code path that must agree with
 all the others about what a balance is.
@@ -31,8 +31,8 @@ all the others about what a balance is.
 
 ## Decision
 
-We chose **option 2**: a transaction is a journal entry made of two or more postings; each
-posting references an account and carries an amount in one currency; **per currency the
+We chose **option 2**: a transaction is a journal entry made of two or more postings. Each
+posting references an account and carries an amount in one currency, and **per currency the
 postings of a transaction sum to zero**. Categories are income and expense accounts;
 cross-currency transactions balance through a conversion account per household (the
 "trading account" method known from GnuCash and Beancount).
@@ -74,7 +74,7 @@ these shapes into postings and back. Postings appear nowhere in the UI except an
 3. A posting on an asset or liability account uses that account's currency unless the
    account is flagged multi-currency (credit cards, brokerage settlement accounts).
 4. Transactions are never deleted; corrections create a reversal plus a new transaction,
-   or an archived original with an audit record (ADR-0004).
+   or an archived original with an audit record (ADR-0005).
 
 ## Consequences
 
@@ -89,10 +89,10 @@ these shapes into postings and back. Postings appear nowhere in the UI except an
 **Bad / accepted trade-offs**
 
 - Every write goes through a translation layer; a plain "expense" is three rows, not one
-- Developers must learn the model; the glossary in `docs/data-model.md` and the examples
+- Developers must learn the model; the glossary in `docs/design/data-model.md` and the examples
   above are mandatory reading for ledger work
 - Conversion accounts accumulate FX differences that must be presented sensibly – resolved
-  in ADR-0005 (FX effects are computed from base amounts, the conversion account stays hidden)
+  in ADR-0006 (FX effects are computed from base amounts, the conversion account stays hidden)
 
 ## Pros and cons of the options
 
@@ -112,7 +112,7 @@ these shapes into postings and back. Postings appear nowhere in the UI except an
 - Good: reports need no rate lookups
 - Bad: the base amount becomes stale when the household currency changes or rates are
   corrected; rebuilds touch every posting – contradicts "values are stored with their currency"
-- Revisited in ADR-0005: with an *immutable, hidden* anchor the staleness argument falls away,
+- Revisited in ADR-0006: with an *immutable, hidden* anchor the staleness argument falls away,
   and base amounts are added as rebuildable derived data on top of this decision
 
 ## More information

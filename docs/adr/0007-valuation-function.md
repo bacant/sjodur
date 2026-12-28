@@ -1,17 +1,17 @@
-# ADR-0006: Valuation function – currency, time and purchasing power
+# ADR-0007: Valuation function – currency, time and purchasing power
 
 - **Status:** accepted
 - **Date:** 2026-10-04
 - **Deciders:** project maintainers
-- **Related:** ADR-0003 (ledger), ADR-0004 (derived state), ADR-0005 (base amounts), `docs/data-model.md`
+- **Related:** ADR-0004 (ledger), ADR-0005 (derived state), ADR-0006 (base amounts), `docs/design/data-model.md`
 
 ## Context and problem statement
 
 Sjodur stores nominal amounts with their currency and a nominal base amount per posting.
-Many questions a household asks are about purchasing power, not nominal figures: has net
-worth really grown over ten years, what is a goal of "100,000 € in today's money" in 2040,
-was the insurer's premium increase more than inflation, how much will a withdrawal buy in
-retirement. One option is an inflation-indexed unit of account as the stored base (as
+Many questions a household asks are about purchasing power, not nominal figures. Has net
+worth really grown over ten years? What is a goal of "100,000 € in today's money" in 2040?
+Was the insurer's premium increase more than inflation? How much will a withdrawal buy in
+retirement? One option is an inflation-indexed unit of account as the stored base (as
 Chile's Unidad de Fomento does for contracts). The other is to keep storage nominal and
 compute real values when they are asked for.
 
@@ -25,7 +25,7 @@ compute real values when they are asked for.
 ## Considered options
 
 1. Inflation-indexed internal unit as the stored base amount (UF-style)
-2. Nominal storage (ADR-0005) plus a valuation function that converts and deflates on demand
+2. Nominal storage (ADR-0006) plus a valuation function that converts and deflates on demand
 3. Both: nominal base plus a second stored "real" amount per posting
 
 ## Decision
@@ -33,7 +33,7 @@ compute real values when they are asked for.
 We chose **option 2**. Stored amounts stay nominal. A single valuation function answers
 every "what is this worth" question:
 
-```
+```text
 value(amount, currency, on: date)
     → in: currency            # target currency, default the household's reporting currency
       asOf: date              # rate date for balances (closing) – flows use their own date
@@ -42,7 +42,7 @@ value(amount, currency, on: date)
 ```
 
 - Currency conversion uses `exchange_rate` at the posting's date for flows and at `asOf`
-  for balances (ADR-0005).
+  for balances (ADR-0006).
 - Purchasing power: the real value at reference date *r* of a nominal amount from date *t* is
   `x · I(r) / I(t)`, with *I* the chosen price index. Conversion comes first, deflation second,
   with the anchor country's index – purchasing-power parity (deflating in the origin currency)

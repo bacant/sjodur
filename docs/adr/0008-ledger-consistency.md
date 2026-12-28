@@ -1,9 +1,9 @@
-# ADR-0007: Ledger consistency – local transactions, not 2PC or sagas
+# ADR-0008: Ledger consistency – local transactions, not 2PC or sagas
 
 - **Status:** accepted
 - **Date:** 2026-10-04
 - **Deciders:** project maintainers
-- **Related:** ADR-0003, ADR-0004, ADR-0008 (lifecycle), ADR-0002 (modular monolith)
+- **Related:** ADR-0004, ADR-0005, ADR-0009 (lifecycle), ADR-0002 (modular monolith)
 
 ## Context and problem statement
 
@@ -42,7 +42,7 @@ Every ledger write is **one database transaction** that
 5. writes the domain event (`TransactionBooked`, `TransactionReversed`, …) into the outbox.
 
 All or nothing. Consumers of the outbox (snapshot rebuild, forecast invalidation, budget
-checks, notifications) run afterwards; they are derived views (ADR-0004) and may lag by
+checks, notifications) run afterwards; they are derived views (ADR-0005) and can lag by
 seconds, while the ledger itself is consistent at every instant. "Today's" balance is always
 computed live from postings, so even the lag is invisible where it would matter.
 
@@ -60,8 +60,8 @@ with the write, delivery retries until acknowledged, and nothing is published fo
 rolled-back transaction.
 
 If a module ever becomes a separate service, the ledger stays where it is and keeps its
-guarantee; cross-service workflows then use sagas whose compensation is exactly what the
-ledger already offers: a reversal transaction (ADR-0008). 2PC/XA is excluded: it makes the
+guarantee. Cross-service workflows then use sagas whose compensation is exactly what the
+ledger already offers: a reversal transaction (ADR-0009). 2PC/XA is excluded: it makes the
 slowest participant everyone's problem and recovers badly after crashes.
 
 ## Consequences
