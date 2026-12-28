@@ -1,3 +1,4 @@
+<!-- Public landing page: what Sjodur is, and how gains and losses are coloured. -->
 <template>
   <section class="max-w-3xl">
     <p class="text-sm font-semibold uppercase tracking-[0.18em] text-muted">{{ t("home.kicker") }}</p>

@@ -1,3 +1,12 @@
 #!/bin/sh
+# Checks the commit message with Vale. The rules are in CONTRIBUTING.md.
 # Enable once per clone: git config core.hooksPath .githooks
-exec "$(dirname "$0")/check-message.sh" "$1"
+set -eu
+. "$(dirname "$0")/vale-setup.sh"
+
+# Written by git itself; fixups disappear when they are squashed.
+case $(sed -n 1p "$1") in
+  'Merge '* | 'Revert "'* | 'Reapply "'* | 'fixup! '* | 'squash! '* | 'amend! '*) exit 0 ;;
+esac
+
+vale --path=COMMIT_EDITMSG <"$1"

@@ -5,11 +5,18 @@ This guide adds `GET /api/currencies/{code}` as an example. Replace the feature 
 ## Before you start
 
 - The system runs locally, see [Run Sjodur locally](../tutorials/run-sjodur-locally.md).
-- You know which roles may call the endpoint.
+- You know which roles are allowed to call the endpoint.
 
 ## 1. Create a package for the feature
 
 The backend is packaged by feature, not by layer. Put controller, service and DTOs side by side in `backend/src/main/java/io/sjodur/currencies/`.
+
+`package-info.java` says what belongs into the package:
+
+```java
+/** Currencies and their properties, taken from the Java runtime. */
+package io.sjodur.currencies;
+```
 
 `CurrencyService.java` holds the logic. It throws `NotFoundException` when there is nothing to return; `ApiExceptionHandler` turns that into a 404.
 
@@ -20,9 +27,11 @@ import io.sjodur.api.NotFoundException;
 import java.util.Currency;
 import org.springframework.stereotype.Service;
 
+/** Looks up currencies by their ISO 4217 code. */
 @Service
 class CurrencyService {
 
+    /** A currency and the number of digits after its decimal separator. */
     record CurrencyInfo(String code, int fractionDigits) {}
 
     CurrencyInfo find(String code) {
@@ -47,6 +56,7 @@ import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
+/** Read-only access to currencies. */
 @RestController
 @RequestMapping("/api/currencies")
 class CurrencyController {
@@ -64,7 +74,7 @@ class CurrencyController {
 }
 ```
 
-## 2. Decide who may call it
+## 2. Decide who can call it
 
 Everything below `/api` requires a valid token without further configuration.
 
@@ -132,7 +142,7 @@ class CurrencyControllerTest {
 }
 ```
 
-Run formatter and tests:
+Run formatter, checks and tests:
 
 ```bash
 cd backend && ./gradlew spotlessApply check
@@ -159,6 +169,6 @@ Call `useApi()` and `useProblemText()` in the component's `setup`, not in a call
 
 ## 5. Document it
 
-Add the endpoint to [HTTP endpoints](../reference/http-endpoints.md) in the same pull request.
+The build already insists on the comments in the code, see [Document code](document-code.md). In addition, add the endpoint to [HTTP endpoints](../reference/http-endpoints.md) in the same pull request.
 
 A new error code also needs a text: see [Add or change UI text](add-or-change-ui-text.md).

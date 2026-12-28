@@ -20,33 +20,37 @@ If a page answers two of these, split it and link the halves. A decision with la
 
 Try every command you write down. Then add the page to [the overview](../README.md).
 
-## 3. Check it with Vale
+## 3. Set up Vale
 
-Install [Vale](https://vale.sh/docs/install) once, for example with Homebrew:
+You need this once per clone. Install [Vale](https://vale.sh/docs/install) 3.32 or newer, for example with Homebrew:
 
 ```bash
 brew install vale
 ```
 
-or with Go, in the version CI uses:
+Enable the hooks:
 
 ```bash
-go install github.com/vale-cli/vale/v3/cmd/vale@v3.33.1
+git config core.hooksPath .githooks
 ```
 
-Run it in the repository root:
+From now on, every commit is checked before it is made. The first one downloads the packages named in `.vale.ini`.
+
+## 4. Check everything
+
+Download the packages, unless a hook has done it already:
+
+```bash
+vale sync
+```
+
+Then run Vale in the repository root:
 
 ```bash
 vale .
 ```
 
-Errors fail the build, warnings do not. [Documentation rules](../reference/documentation-rules.md) explains each rule.
-
-To have every commit checked before it is made, enable the repository's hooks once:
-
-```bash
-git config core.hooksPath .githooks
-```
+Errors fail the build, warnings and suggestions do not. [Documentation rules](../reference/documentation-rules.md) explains each rule.
 
 ## Make an exception
 
@@ -60,4 +64,4 @@ The compose service is called Postgres.
 <!-- vale Sjodur.Terms = YES -->
 ```
 
-If you need the same exception twice, change the rule in `.vale/styles/Sjodur/` instead.
+If you need the same exception twice, change the rule in `.vale/styles/` or switch it off in `.vale.ini` instead.

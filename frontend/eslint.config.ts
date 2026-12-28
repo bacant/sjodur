@@ -1,9 +1,11 @@
 import eslint from "@eslint/js";
+import jsdoc from "eslint-plugin-jsdoc";
 import prettier from "eslint-plugin-prettier/recommended";
 import pluginVue from "eslint-plugin-vue";
 import globals from "globals";
 import tseslint, { type ConfigArray } from "typescript-eslint";
 import vueParser from "vue-eslint-parser";
+import { vueHeaderComment } from "./scripts/eslint-vue-header-comment";
 
 export default tseslint.config(
   {
@@ -64,6 +66,35 @@ export default tseslint.config(
         ...globals.browser,
       },
     },
+  },
+  // Documentation in the code, see docs/reference/code-documentation-rules.md
+  {
+    files: ["{lib,server,stores}/**/*.ts", "components/**/*.vue"],
+    ignores: ["**/*.test.ts"],
+    plugins: { jsdoc },
+    rules: {
+      // Exported names need a comment; what is internal to a file does not.
+      "jsdoc/require-jsdoc": [
+        "error",
+        {
+          publicOnly: true,
+          enableFixer: false,
+          require: { FunctionDeclaration: true, ClassDeclaration: true },
+          contexts: ["TSInterfaceDeclaration", "TSTypeAliasDeclaration"],
+        },
+      ],
+      "jsdoc/require-description": "error",
+      // @param and @returns are optional, but have to match. Types belong to TypeScript.
+      "jsdoc/check-param-names": "error",
+      "jsdoc/check-tag-names": "error",
+      "jsdoc/no-types": "error",
+      "jsdoc/no-bad-blocks": "error",
+    },
+  },
+  {
+    files: ["**/*.vue"],
+    plugins: { sjodur: { rules: { "vue-header-comment": vueHeaderComment } } },
+    rules: { "sjodur/vue-header-comment": "error" },
   },
   prettier as ConfigArray[number],
 );

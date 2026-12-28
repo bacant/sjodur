@@ -68,4 +68,4 @@ The frontend server writes dotted names as flat keys (`"user.id": …`), the bac
 
 ## Browser errors
 
-`reportClientError()` in `frontend/lib/report.ts` sends message, stack, page URL and source to `POST /log/client`. It is called for uncaught errors, unhandled rejections and errors in Vue components. The server logs them as `client error` at WARN.
+`reportClientError()` in `frontend/lib/report.ts` sends message, stack, page URL and source to `POST /log/client`. The function is called for uncaught errors, unhandled rejections and errors in Vue components. The server logs them as `client error` at WARN.

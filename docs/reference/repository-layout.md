@@ -9,6 +9,7 @@ sjodur/
 │   │   ├── logging/         request log, log context, e-mail digests
 │   │   └── security/        resource server, role mapping, /api/me
 │   ├── src/main/resources/  application*.yml, logback-spring.xml
+│   ├── config/checkstyle/   rules for Javadoc
 │   └── Dockerfile           built from the repository root
 ├── frontend/                Vue 3 and Vike, served by Hono
 │   ├── pages/               file-based routes and Vike hooks (+ files)
@@ -29,7 +30,7 @@ sjodur/
 ├── docs/                    this documentation
 ├── .github/                 CI, image release, issue and PR templates
 ├── .githooks/               local checks of commit messages and documentation
-├── .vale/                   house rules for the documentation
+├── .vale/                   our own Vale rules; the packages are in `.vale.ini`
 └── build.gradle             root build that drives both halves
 ```
 

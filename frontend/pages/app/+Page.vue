@@ -1,3 +1,4 @@
+<!-- Start page after the login. Until there is a budget book, it shows that session and API work together. -->
 <template>
   <section class="max-w-3xl">
     <p class="text-sm font-semibold uppercase tracking-[0.18em] text-muted">{{ t("dashboard.kicker") }}</p>

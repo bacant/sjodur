@@ -19,6 +19,7 @@ import org.springframework.web.bind.annotation.RestController;
 @RequestMapping("/api")
 class MeController {
 
+    /** The caller as the API sees them; roles are all granted authorities, not only realm roles. */
     public record Me(String sub, String name, String email, List<String> roles) {}
 
     @GetMapping("/me")

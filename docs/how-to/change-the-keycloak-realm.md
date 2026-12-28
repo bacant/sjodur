@@ -14,7 +14,7 @@ The realm exists in two files: `infra/keycloak/realm-sjodur.json` for developmen
    docker compose -f infra/docker-compose.yml rm -sf keycloak
    ```
 
-3. Delete its volume. This discards everything you changed in the local admin console:
+3. Delete its volume. Everything you changed in the local admin console is lost:
 
    ```bash
    docker volume rm infra_keycloak-data

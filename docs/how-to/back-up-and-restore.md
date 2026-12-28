@@ -24,7 +24,7 @@ The dumps contain financial and account data. Store them encrypted.
 
 ## Restore
 
-This replaces the current content of both databases.
+A restore replaces the current content of both databases.
 
 1. On a new host, follow [Deploy to a host](deploy-to-a-host.md) up to step 3, with the **same** `.env` as before. Start only the database and the backup service:
 

@@ -22,6 +22,7 @@ export type AuthEnv = AppEnv;
 /** Access tokens are refreshed when they expire within this window. */
 export const REFRESH_LEEWAY_MS = 30_000;
 
+/** Attributes shared by all cookies of this server. Lax, so that the redirect from Keycloak still carries them. */
 export function cookieOptions(config: AuthConfig) {
   return {
     httpOnly: true,
@@ -31,10 +32,12 @@ export function cookieOptions(config: AuthConfig) {
   };
 }
 
+/** Hands the session id to the browser. Called once at login; activity does not extend the cookie. */
 export function setSessionCookie(c: Context, config: AuthConfig, sessionId: string): void {
   setCookie(c, SESSION_COOKIE, sessionId, { ...cookieOptions(config), maxAge: config.sessionTtlSeconds });
 }
 
+/** Removes the session cookie, with the same attributes it was set with; browsers ignore the deletion otherwise. */
 export function clearSessionCookie(c: Context, config: AuthConfig): void {
   deleteCookie(c, SESSION_COOKIE, cookieOptions(config));
 }
@@ -68,6 +71,7 @@ export function isSameOriginRequest(headers: Headers, publicUrl: string): boolea
   return true;
 }
 
+/** Compares two tokens in constant time, so that the duration reveals nothing about the expected one. */
 export function tokensMatch(expected: string, actual: string | undefined | null): boolean {
   if (!actual) return false;
   const a = Buffer.from(expected);
@@ -113,6 +117,7 @@ export function csrfProtection(
   };
 }
 
+/** True if the access token has expired or will expire within REFRESH_LEEWAY_MS. */
 export function needsRefresh(session: Session, now = Date.now()): boolean {
   return session.expiresAt - REFRESH_LEEWAY_MS <= now;
 }

@@ -10,4 +10,4 @@ A record explains one decision with lasting consequences: the situation, the opt
 
 To add one, copy [the template](0000-template.md), take the next number and add a line here.
 
-An accepted record is not edited, so it may mention files that have moved since. `docs/auth.md` in ADR-0002 is now split into [an explanation](../explanation/authentication.md) and [a reference](../reference/authentication.md).
+An accepted record is not edited, so it can mention files that have moved. `docs/auth.md` in ADR-0002 is now split into [an explanation](../explanation/authentication.md) and [a reference](../reference/authentication.md).

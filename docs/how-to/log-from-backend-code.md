@@ -30,7 +30,7 @@ try (var ignored = LogContext.file("import-" + importId)) {
 }
 ```
 
-The lines go to the main log and also to `logs/sjodur.import-<id>.log`. The name may contain letters, digits, `-` and `_`, up to 80 characters.
+The lines go to the main log and also to `logs/sjodur.import-<id>.log`. The name can contain letters, digits, `-` and `_`, up to 80 characters.
 
 Files are written in the `local` profile and in `prod` only together with the `file` profile.
 

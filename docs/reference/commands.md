@@ -8,9 +8,10 @@
 | `./gradlew check` | backend checks, frontend lint and unit tests |
 | `./gradlew build` | production build of both halves |
 | `./gradlew clean` | deletes `backend/build` and `frontend/dist` |
-| `vale .` | checks the documentation |
-| `git config core.hooksPath .githooks` | enables the hooks: they check the message and the Markdown files of every local commit |
-| `.githooks/check-message.sh --title "…"` | checks a pull request title |
+| `vale sync` | downloads the Vale packages; needed after cloning and after a change of `.vale.ini` |
+| `vale .` | checks documentation and comments |
+| `git config core.hooksPath .githooks` | enables the hooks: they check the message, the documentation and the comments of every local commit |
+| `echo "…" \| vale --path=COMMIT_EDITMSG` | checks a commit message or a pull request title |
 
 The build looks for `pnpm` on the `PATH` and in the usual install locations. `-Ppnpm.path=…` overrides the result.
 
@@ -21,7 +22,8 @@ Run in `backend/`:
 | Command | Effect |
 |---|---|
 | `./gradlew bootRun` | starts the backend on port 8080 and the containers from `infra/docker-compose.yml` |
-| `./gradlew check` | formatting check and all tests; needs Docker |
+| `./gradlew check` | formatting, Javadoc and all tests; needs Docker |
+| `./gradlew compileJava checkstyleMain` | only the Javadoc rules; fast, without Docker |
 | `./gradlew spotlessApply` | formats the Java and Gradle files |
 
 ## Frontend
@@ -34,7 +36,7 @@ Run in `frontend/`:
 | `pnpm dev` | dev server with hot reload on port 3000 |
 | `pnpm build` | production build in `dist/` |
 | `pnpm start` | runs the production build |
-| `pnpm lint`, `pnpm lint:fix` | ESLint |
+| `pnpm lint`, `pnpm lint:fix` | ESLint, including the comment rules |
 | `pnpm format`, `pnpm format:check` | Prettier |
 | `pnpm test`, `pnpm test:watch` | Vitest |
 | `pnpm test:e2e` | Playwright; needs `pnpm exec playwright install` once |

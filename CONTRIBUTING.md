@@ -23,7 +23,7 @@ If something in the setup instructions does not work on your machine, that is a 
 1. **Fork** the repository and create a branch from `main`:
    `feat/<short-description>`, `fix/<short-description>`, `docs/<short-description>`, `chore/<short-description>`.
 2. **Keep changes focused.** One pull request per concern. Refactorings go in their own PR, separate from behaviour changes.
-3. **Write tests** (see below) and make sure the full check passes locally.
+3. **Write tests** (see below) and make sure that the full check passes locally.
 4. **Open a pull request** against `main`. Fill in the template, link the issue it resolves and describe *why* the change is needed, not only what it does.
 5. **Review.** Every PR needs a green CI run and at least one approving review from a maintainer. Reviews are about the code, never about the person; expect questions and suggestions, and feel free to push back with reasons.
 6. **Merge.** Maintainers squash-merge; the PR title becomes the commit message, so keep it in Conventional Commits format (below).
@@ -48,7 +48,7 @@ We use [Conventional Commits](https://www.conventionalcommits.org):
 - At most 100 characters in the first line
 - Mark a breaking change of the public API with `!` before the colon: `feat(api)!: rename amount field`. A `BREAKING CHANGE:` footer alone is not enough, because the squash merge keeps only the title. Breaking changes require a major version bump of the API and a note in the changelog.
 
-The title of your pull request is what ends up on `main`, so CI checks it. To have your local commits checked as well, enable the hooks once per clone. They check the commit message and, with [Vale](docs/how-to/write-documentation.md#3-check-it-with-vale), the Markdown files you commit:
+The title of your pull request is what ends up on `main`, so CI checks it. To have your local commits checked as well, install Vale and enable the hooks once per clone, see [Set up Vale](docs/how-to/write-documentation.md#3-set-up-vale). They check the commit message, the documentation and the comments in the code:
 
 ```bash
 git config core.hooksPath .githooks
@@ -103,7 +103,8 @@ We would rather merge a small change with tests than a large one without.
 The documentation in `docs/` follows [Diátaxis](https://diataxis.fr): tutorials, how-to guides, reference and explanation are separate pages. Change it in the same pull request as the code it describes.
 
 - [Write documentation](docs/how-to/write-documentation.md) helps you choose the right kind of page.
-- `vale .` checks the house rules and runs in CI. [Documentation rules](docs/reference/documentation-rules.md) lists them.
+- Comments in the code are checked by the build: [Document code](docs/how-to/document-code.md) shows what to write.
+- `vale .` checks the house rules, also in comments, and runs in CI. [Documentation rules](docs/reference/documentation-rules.md) lists them.
 
 ## Database migrations
 

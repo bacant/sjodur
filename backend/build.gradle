@@ -1,5 +1,6 @@
 plugins {
 	id 'java'
+	id 'checkstyle'
 	id 'org.springframework.boot' version '4.1.1'
 	id 'io.spring.dependency-management' version '1.1.7'
 	id 'com.diffplug.spotless' version '8.10.2'
@@ -51,6 +52,19 @@ dependencies {
 	testImplementation 'org.testcontainers:testcontainers-junit-jupiter'
 	testImplementation 'org.testcontainers:testcontainers-postgresql'
 	testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+}
+
+// Documentation in the code, see docs/reference/code-documentation-rules.md
+checkstyle {
+	toolVersion = '14.5.0'
+	maxWarnings = 0
+}
+tasks.named('checkstyleTest') {
+	enabled = false // test names describe the test
+}
+tasks.named('compileJava') {
+	// Broken links and tags in Javadoc fail the build; what is missing is Checkstyle's business.
+	options.compilerArgs += '-Xdoclint:all,-missing'
 }
 
 tasks.named('test') {
