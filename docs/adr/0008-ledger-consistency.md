@@ -3,7 +3,7 @@
 - **Status:** accepted
 - **Date:** 2026-10-04
 - **Deciders:** project maintainers
-- **Related:** ADR-0004, ADR-0005, ADR-0009 (lifecycle), ADR-0002 (modular monolith)
+- **Related:** ADR-0004, ADR-0005, ADR-0009 (lifecycle)
 
 ## Context and problem statement
 
@@ -16,7 +16,7 @@ distributed protocol such as two-phase commit or the saga pattern.
 ## Decision drivers
 
 - Correctness of money records over everything else
-- One PostgreSQL database behind a modular monolith (ADR-0002) – today
+- One PostgreSQL database behind a modular monolith – today
 - Possible extraction of modules into services later, without rewriting the ledger
 - Household scale: tens of writes per second at most, not thousands
 
