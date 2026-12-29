@@ -53,3 +53,10 @@ Operations:
 - [Internationalisation](explanation/internationalisation.md) – why the API speaks codes
 - [Deployment](explanation/deployment.md)
 - [Architecture decision records](adr/README.md)
+
+## Design
+
+Agreed concepts for parts that are not built yet:
+
+- [Feature catalog](design/features.md) – what Sjodur is meant to do, by module and phase
+- [Data model](design/data-model.md) – the tables of phase 1

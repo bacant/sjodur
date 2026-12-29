@@ -27,7 +27,7 @@ sjodur/
 │   └── e2e/                 Playwright tests
 ├── infra/                   PostgreSQL, Keycloak and Redis for development
 ├── deploy/compose/          reference installation for one host
-├── docs/                    this documentation
+├── docs/                    this documentation; design/ holds concepts not built yet
 ├── .github/                 CI, image release, issue and PR templates
 ├── .githooks/               local checks of commit messages and documentation
 ├── .vale/                   our own Vale rules; the packages are in `.vale.ini`
