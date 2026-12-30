@@ -1,0 +1,18 @@
+#!/bin/sh
+# Checks the documentation and the comments in the files of this commit with Vale, as CI does.
+# Enable once per clone: git config core.hooksPath .githooks
+set -eu
+
+set -- '*.md' 'backend/*.java' 'frontend/*.ts'
+if git diff --cached --quiet --diff-filter=ACMR -- "$@"; then exit 0; fi
+. "$(dirname "$0")/vale-setup.sh"
+
+# Check what is staged, not what is in the working directory: they differ after `git add -p`.
+staged=$(mktemp -d)
+trap 'rm -rf "$staged"' EXIT
+mkdir "$staged/.vale"
+cp -R "$root/.vale/styles" "$staged/.vale/styles"
+git ls-files -z -- .vale.ini .vale | git checkout-index -f -z --stdin --prefix="$staged/"
+git diff --cached --name-only -z --diff-filter=ACMR -- "$@" |
+  git checkout-index -z --stdin --prefix="$staged/"
+(cd "$staged" && vale .)

@@ -95,7 +95,7 @@
       "lastName": "Beispiel",
       "email": "anna@example.com",
       "credentials": [{ "type": "password", "value": "sjodur", "temporary": false }],
-      "realmRoles": ["user"]
+      "realmRoles": ["user", "offline_access"]
     },
     {
       "username": "nils",
@@ -105,7 +105,7 @@
       "lastName": "Admin",
       "email": "nils@example.com",
       "credentials": [{ "type": "password", "value": "sjodur", "temporary": false }],
-      "realmRoles": ["user", "admin"]
+      "realmRoles": ["user", "admin", "offline_access"]
     }
   ]
 }

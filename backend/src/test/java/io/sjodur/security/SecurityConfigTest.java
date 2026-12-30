@@ -1,5 +1,6 @@
 package io.sjodur.security;
 
+import static org.hamcrest.Matchers.hasItem;
 import static org.springframework.security.test.web.servlet.setup.SecurityMockMvcConfigurers.springSecurity;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
@@ -95,7 +96,8 @@ class SecurityConfigTest {
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.sub").value("anna"))
                 .andExpect(jsonPath("$.email").value("anna@example.com"))
-                .andExpect(jsonPath("$.roles[0]").value("ROLE_USER"));
+                // The order of the authorities is not defined, it changes with the login time.
+                .andExpect(jsonPath("$.roles", hasItem("ROLE_USER")));
     }
 
     @Test

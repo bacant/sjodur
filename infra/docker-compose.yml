@@ -33,7 +33,9 @@ services:
       - "8081:8081"
     volumes:
       - ./keycloak/realm-sjodur.json:/opt/keycloak/data/import/realm-sjodur.json:ro
-      - keycloak-data:/opt/keycloak/data/h2
+      # The parent of h2/: it exists in the image and belongs to the keycloak user. A volume on
+      # data/h2 itself is created as root, and Keycloak then cannot write its database.
+      - keycloak-data:/opt/keycloak/data
 
   # Session store for the frontend in production-like setups; the dev server uses memory unless REDIS_URL is set.
   redis:

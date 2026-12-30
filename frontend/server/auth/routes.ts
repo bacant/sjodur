@@ -23,6 +23,7 @@ export function safeReturnTo(value: string | undefined, fallback = "/"): string 
   return value;
 }
 
+/** The routes below /auth: login, callback, logout and me. Expects sessionMiddleware to have run. */
 export function authRoutes(store: SessionStore, oidc: OidcClient, config: AuthConfig): Hono<AuthEnv> {
   const app = new Hono<AuthEnv>();
 

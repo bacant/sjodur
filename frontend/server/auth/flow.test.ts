@@ -32,7 +32,7 @@ function cookieFrom(res: Response, name: string): string | undefined {
 beforeAll(async () => {
   await provider.issuer.keys.generate("RS256");
   await provider.start(0, "localhost");
-  // Enrich tokens the way Keycloak does (name, email, realm roles).
+  // Enrich tokens the way Keycloak does (name, e-mail, realm roles).
   provider.service.on("beforeTokenSigning", (token) => {
     Object.assign(token.payload, {
       name: "Anna Beispiel",

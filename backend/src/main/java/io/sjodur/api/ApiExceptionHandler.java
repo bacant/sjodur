@@ -75,7 +75,7 @@ public class ApiExceptionHandler {
         return problem;
     }
 
-    /** Bean Validation annotation → catalog key: @NotBlank → validation.required, @Size → validation.size … */
+    /** Bean Validation annotation → catalog key: @NotBlank → validation.required, @Size → validation.size. */
     private Map<String, Object> fieldError(FieldError error) {
         String constraint = error.getCode() == null ? "invalid" : error.getCode();
         String code =
