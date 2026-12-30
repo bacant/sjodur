@@ -43,6 +43,7 @@ public final class LogContext implements AutoCloseable {
         return new LogContext().put(LOG_FILE, name);
     }
 
+    /** Sets one more value for the block; {@code null} removes the key until the block ends. */
     public LogContext put(String key, String value) {
         String previous = MDC.get(key);
         if (value == null) {

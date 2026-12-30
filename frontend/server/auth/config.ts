@@ -16,7 +16,7 @@ export interface AuthConfig {
   sessionSecret: string;
   /** Set the Secure attribute on cookies; true whenever publicUrl uses https. */
   cookieSecure: boolean;
-  /** Idle lifetime of a browser session in seconds. */
+  /** Lifetime of a browser session in seconds, counted from the login. */
   sessionTtlSeconds: number;
   /** Optional Redis connection string; without it sessions live in memory (dev only). */
   redisUrl?: string;
@@ -29,6 +29,7 @@ export interface AuthConfig {
 const DEV_CLIENT_SECRET = "sjodur-web-secret-change-me";
 const DEV_SESSION_SECRET = "dev-only-session-secret-change-me-please";
 
+/** Reads the configuration from the environment and fills the gaps with development defaults. */
 export function loadAuthConfig(env: NodeJS.ProcessEnv = process.env): AuthConfig {
   const publicUrl = (env.SJODUR_PUBLIC_URL ?? "http://localhost:3000").replace(/\/$/, "");
   return {

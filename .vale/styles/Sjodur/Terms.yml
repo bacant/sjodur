@@ -1,0 +1,21 @@
+extends: substitution
+message: "Write '%s' instead of '%s'."
+level: error
+ignorecase: false
+action:
+  name: replace
+swap:
+  Github: GitHub
+  Gitlab: GitLab
+  Javascript: JavaScript
+  Typescript: TypeScript
+  KeyCloak: Keycloak
+  Postgres: PostgreSQL
+  PostgreSql: PostgreSQL
+  NodeJS: Node.js
+  Open API: OpenAPI
+  Oauth: OAuth
+  '[Ff]ront-end|[Ff]ront end': frontend
+  '[Bb]ack-end|[Bb]ack end': backend
+  '[Ee]mail': e-mail
+  Diataxis: Diátaxis

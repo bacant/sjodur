@@ -1,0 +1,11 @@
+extends: existence
+message: "'%s' is a leftover placeholder. Fill it in or remove the sentence."
+level: error
+scope: raw
+nonword: true
+tokens:
+  - '<owner>'
+  - '<your-domain>'
+  - '\bTODO\b'
+  - '\bTBD\b'
+  - '\bFIXME\b'

@@ -6,7 +6,7 @@
 #   docker compose up -d --scale frontend=2 --scale backend=2
 #
 # Only Caddy publishes ports. Everything else talks over the internal networks.
-# The same images run unchanged on Kubernetes, Nomad or Swarm – see docs/deployment.md.
+# The same images run unchanged on Kubernetes, Nomad or Swarm – see docs/explanation/deployment.md.
 
 x-logging: &logging
   driver: json-file

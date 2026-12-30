@@ -37,6 +37,10 @@ logs/
 *.log
 *.log.gz
 
+# ---- Vale: packages and grammars from `vale sync`; only our own styles are committed ----
+/.vale/styles/*
+!/.vale/styles/Sjodur*/
+
 # ---- IDEs and editors ----
 .idea/
 *.iml

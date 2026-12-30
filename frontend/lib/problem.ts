@@ -19,6 +19,7 @@ export interface Problem {
   traceId?: string;
 }
 
+/** Reads the problem from an error response. Also works if the body is no JSON; status and trace id remain. */
 export async function readProblem(response: Response): Promise<Problem> {
   const traceId = response.headers.get("x-trace-id") ?? undefined;
   try {

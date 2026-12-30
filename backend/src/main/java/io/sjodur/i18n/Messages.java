@@ -19,7 +19,7 @@ import tools.jackson.databind.json.JsonMapper;
  * Reads the shared message catalogs (frontend/locales/*.json, copied into the jar as
  * i18n/*.json by build.gradle) so backend and frontend translate from one source.
  *
- * Conventions (docs/i18n.md): dotted keys, named placeholders like {name}, plural forms as
+ * Conventions (docs/reference/message-catalogs.md): dotted keys, named placeholders like {name}, plural forms as
  * separate keys. Missing keys fall back to the default locale, then to the key itself –
  * a visible marker instead of an exception in production.
  */

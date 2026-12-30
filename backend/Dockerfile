@@ -14,8 +14,9 @@ RUN --mount=type=cache,target=/root/.gradle cd backend && ./gradlew --no-daemon 
 COPY backend/src backend/src
 COPY frontend/locales frontend/locales
 RUN --mount=type=cache,target=/root/.gradle cd backend && ./gradlew --no-daemon bootJar -x test
-# split the jar into layers (dependencies change rarely, application code often)
-RUN cd backend/build/libs && java -Djarmode=tools -jar *.jar extract --layers --destination /extracted
+# split the jar into layers (dependencies change rarely, application code often); the extracted
+# jar keeps the name of its source, and the entrypoint below expects app.jar
+RUN cd backend/build/libs && mv *.jar app.jar && java -Djarmode=tools -jar app.jar extract --layers --destination /extracted
 
 # ---- runtime -------------------------------------------------------------------------------
 FROM eclipse-temurin:21-jre-alpine AS runtime
