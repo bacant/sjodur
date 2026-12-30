@@ -1,6 +1,6 @@
 # ADR-0010: Modular monolith with Spring Modulith for the backend
 
-- **Status:** proposed
+- **Status:** accepted
 - **Date:** 2026-12-29
 - **Deciders:** project maintainers
 - **Related:** ADR-0004, ADR-0005, ADR-0008, [feature catalog](../design/features.md)
