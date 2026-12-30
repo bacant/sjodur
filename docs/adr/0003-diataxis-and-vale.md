@@ -1,6 +1,6 @@
 # ADR-0003: Diátaxis and Vale for the documentation
 
-- **Status:** proposed
+- **Status:** accepted
 - **Date:** 2026-12-25
 - **Deciders:** project maintainers
 - **Related:** ADR-0001, [Documentation rules](../reference/documentation-rules.md)
@@ -26,9 +26,11 @@ The documentation consisted of one long page per topic. Each mixed instructions,
 
 We chose **Diátaxis with a small Vale style of our own, supplemented by selected packages**.
 
-Diátaxis answers where a text belongs with a question about the reader, which works without knowing the project. Vale can enforce part of that separation, because it applies different rules to different directories. Published styles bring hundreds of rules, contradict our British spelling and would need more exceptions than we have rules. Packages with one narrow purpose do fit: `GlobalEnglish` for readers whose first language is not English, `Diataxis` for the kinds of pages, `Comments` for comments in the code and `Commits` for commit messages. They are pinned to fixed versions, and rules that contradict our way of writing are switched off with a reason in `.vale.ini`.
+Diátaxis answers where a text belongs with a question about the reader, which works without knowing the project. Vale can enforce part of that separation, because it applies different rules to different directories. Published styles bring hundreds of rules, contradict our British spelling and would need more exceptions than we have rules. Packages with one narrow purpose do fit: `GlobalEnglish` for readers whose first language is not English, `Diataxis` for the kinds of pages, `Comments` for comments in the code and `Commits` for commit messages. `Std` is included because `GlobalEnglish` needs it. The packages are pinned to fixed versions, and rules that contradict our way of writing are switched off with a reason in `.vale.ini`.
 
 The documentation stays plain Markdown in the repository. A generated website can be added without moving a page.
+
+Two directories hold pages that are none of the four Diátaxis kinds: `docs/adr/` for decisions and `docs/design/` for agreed concepts of parts that are not built yet. Only the general rules apply to them. Plans therefore have a place outside the reference.
 
 ## Consequences
 
