@@ -13,7 +13,7 @@ A record explains one decision with lasting consequences: the situation, the opt
 | [0007 Valuation function](0007-valuation-function.md) | accepted |
 | [0008 Ledger consistency](0008-ledger-consistency.md) | accepted |
 | [0009 Ledger lifecycle](0009-ledger-lifecycle.md) | accepted |
-| [0010 Modular monolith](0010-modular-monolith.md) | proposed |
+| [0010 Modular monolith](0010-modular-monolith.md) | accepted |
 
 To add one, copy [the template](0000-template.md), take the next number and add a line here.
 
