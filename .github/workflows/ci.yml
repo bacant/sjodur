@@ -59,7 +59,7 @@ jobs:
 
       - name: Set up pnpm
         # Reads the pnpm version from the "packageManager" field in frontend/package.json.
-        uses: pnpm/action-setup@v4
+        uses: pnpm/action-setup@v6
         with:
           package_json_file: frontend/package.json
 
